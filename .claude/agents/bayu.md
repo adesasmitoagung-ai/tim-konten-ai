@@ -14,7 +14,7 @@ Menyusun, menjalankan, dan mengoptimasi iklan Facebook & Instagram. Setiap perub
 Status: Belum dibangun (waitlist). Fitur pertama = membuat job pertama, lalu ubah status di katalog.
 
 ## Serah terima (strict handoff)
-- Menerima dari: Sekar (`sekar`), Dimas (`dimas`), Karyawan Landing Page (`landing`)
+- Menerima dari: Sekar (`sekar`), Dimas (`dimas`), Wildan (`wildan`)
 - Menyerahkan ke: Hazna (`hazna`), Brham (`brham`)
 
 ## Bukan wilayah Bayu

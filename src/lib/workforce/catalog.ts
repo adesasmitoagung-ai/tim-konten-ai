@@ -26,7 +26,7 @@ export type EmployeeStatus = "live" | "beta" | "soon";
 export type Employee = {
   /** id stabil, huruf kecil. Sama dengan nama file `.claude/agents/<id>.md`. */
   id: string;
-  /** Nama persona yang dilihat klien. Karyawan tanpa nama memakai nama peran sampai Agung memberi nama. */
+  /** Nama persona yang dilihat klien. */
   name: string;
   role: string;
   /** null = pintu masuk platform (bukan bagian tim mana pun). */
@@ -50,9 +50,9 @@ export type Employee = {
 
 export const EMPLOYEES: Employee[] = [
   // ------------------------------------------------------------------ pintu masuk
-  { id: "konsultan", name: "Konsultan Rekrutmen AI", role: "Konsultan Rekrutmen (gratis)", team: null, color: "#d99a00", status: "soon",
+  { id: "reyhan", name: "Reyhan", role: "Konsultan Rekrutmen AI", team: null, color: "#d99a00", status: "soon",
     job: "Menanyakan bisnis dan masalah klien, lalu menyusun tim AI yang cocok, hitungan hemat biaya, dan urutan rekrut 90 hari.",
-    agents: [], jobs: [], receivesFrom: [], handsTo: ["hazna", "arif", "sekar", "dimas", "landing", "bayu", "galih"], integrations: [] },
+    agents: [], jobs: [], receivesFrom: [], handsTo: ["hazna", "arif", "sekar", "dimas", "wildan", "bayu", "galih"], integrations: [] },
 
   // ------------------------------------------------------------------ Tim Closing
   { id: "nadia", name: "Nadia", role: "Conversation Miner", team: "closing", color: "#8a63d2", status: "live",
@@ -95,19 +95,19 @@ export const EMPLOYEES: Employee[] = [
   { id: "wulan", name: "Wulan", role: "Community Host", team: "growth", color: "#f76707", status: "live",
     job: "Merancang program komunitas (diskusi, live Q&A, acara) dari pengetahuan bisnis tenant.",
     agents: ["community"], jobs: ["community_kit"], receivesFrom: ["laras"], handsTo: [], integrations: [] },
-  { id: "landing", name: "Karyawan Landing Page", role: "Halaman Jualan per Produk", team: "growth", color: "#c2186f", status: "soon",
+  { id: "wildan", name: "Wildan", role: "Landing Page (Halaman Jualan per Produk)", team: "growth", color: "#c2186f", status: "soon",
     job: "Membuat halaman jualan per produk/kampanye yang menyambung konten dan iklan ke WhatsApp atau checkout.",
     agents: [], jobs: [], receivesFrom: ["sekar"], handsTo: ["hazna"], integrations: ["Meta Pixel / Conversions API", "WhatsApp click-to-chat"] },
   { id: "bayu", name: "Bayu", role: "Spesialis Meta Ads", team: "growth", color: "#1c7ed6", status: "soon",
     job: "Menyusun, menjalankan, dan mengoptimasi iklan Facebook & Instagram. Setiap perubahan budget menunggu persetujuan klien.",
-    agents: [], jobs: [], receivesFrom: ["sekar", "dimas", "landing"], handsTo: ["hazna", "brham"], integrations: ["Meta Marketing API"] },
+    agents: [], jobs: [], receivesFrom: ["sekar", "dimas", "wildan"], handsTo: ["hazna", "brham"], integrations: ["Meta Marketing API"] },
   { id: "galih", name: "Galih", role: "Spesialis Google Ads", team: "growth", color: "#5f3dc4", status: "soon",
     job: "Menyusun, menjalankan, dan mengoptimasi iklan Google (Search, Performance Max, Display). Perubahan budget menunggu persetujuan.",
-    agents: [], jobs: [], receivesFrom: ["landing"], handsTo: ["hazna", "brham"], integrations: ["Google Ads API"] },
+    agents: [], jobs: [], receivesFrom: ["wildan"], handsTo: ["hazna", "brham"], integrations: ["Google Ads API"] },
   { id: "brham", name: "Brham", role: "Ads & Insight Analyst", team: "growth", color: "#495057", status: "soon", legacyId: "reza",
     job: "Membaca hasil konten dan iklan Meta, TikTok, dan Google, lalu memberi laporan dan rekomendasi mingguan.",
     agents: [], jobs: [], receivesFrom: ["nathan", "bayu", "galih"], handsTo: ["arif", "bayu", "galih"], integrations: ["Meta Marketing API", "Google Ads API", "TikTok Ads API"] },
-  { id: "web", name: "Karyawan Web & SEO", role: "Website & Artikel SEO", team: "growth", color: "#3a86c8", status: "soon",
+  { id: "niko", name: "Niko", role: "Web & SEO (Website & Artikel)", team: "growth", color: "#3a86c8", status: "soon",
     job: "Merapikan website dan menerbitkan artikel SEO terjadwal untuk traffic organik jangka panjang.",
     agents: [], jobs: [], receivesFrom: ["laras"], handsTo: ["hazna"], integrations: ["WordPress REST API", "Google Search Console"] },
 ];
@@ -121,22 +121,22 @@ export const PLATFORM_JOBS = ["kb_embed"] as const;
 /**
  * Yang dijual ke klien (SKU). Satu penawaran bisa membuka beberapa karyawan supaya rantai serah terima
  * tidak putus (contoh: menulis naskah selalu lewat QC). Billing menulis baris tenant_employees untuk
- * setiap karyawan di `unlocks`. Harga TIDAK disimpan di sini (masih usulan, lihat landing/data.ts).
+ * setiap karyawan di `unlocks`. Id penawaran = id katalog di landing/data.ts. Harga TIDAK disimpan di sini (masih usulan).
  */
 export type Offer = { id: string; name: string; unlocks: string[]; public: boolean };
 
 export const OFFERS: Offer[] = [
-  { id: "konsultan", name: "Konsultan Rekrutmen AI (gratis)", unlocks: ["konsultan"], public: true },
+  { id: "konsultan", name: "Reyhan, Konsultan Rekrutmen AI (gratis)", unlocks: ["reyhan"], public: true },
   { id: "hazna", name: "Hazna, CS & WhatsApp Closer", unlocks: ["hazna", "nadia"], public: true },
   { id: "aiza", name: "Aiza, Follow-up & Reaktivasi", unlocks: ["aiza"], public: true },
   { id: "arif", name: "Arif, Strategi & Riset Konten", unlocks: ["arif", "laras", "bima", "nadia"], public: true },
   { id: "sekar", name: "Sekar, Penulis Konten", unlocks: ["sekar", "tari"], public: true },
   { id: "dimas", name: "Dimas, Video AI Twin", unlocks: ["dimas", "nathan"], public: true },
-  { id: "landing", name: "Karyawan Landing Page", unlocks: ["landing"], public: true },
+  { id: "landing", name: "Wildan, Landing Page", unlocks: ["wildan"], public: true },
   { id: "meta-ads", name: "Bayu, Spesialis Meta Ads", unlocks: ["bayu"], public: true },
   { id: "google-ads", name: "Galih, Spesialis Google Ads", unlocks: ["galih"], public: true },
   { id: "brham", name: "Brham, Ads & Insight Analyst", unlocks: ["brham"], public: true },
-  { id: "web", name: "Karyawan Web & SEO", unlocks: ["web"], public: true },
+  { id: "web", name: "Niko, Web & SEO", unlocks: ["niko"], public: true },
   { id: "citra", name: "Citra, Media & Creator Outreach", unlocks: ["citra"], public: false },
   { id: "wulan", name: "Wulan, Community Host", unlocks: ["wulan"], public: false },
   { id: "tim-closing", name: "Tim Closing (bundel)", unlocks: ["nadia", "hazna", "aiza"], public: true },
@@ -175,7 +175,7 @@ export function suggestHires(hired: string[], limit = 3): Employee[] {
   }
   return [...score.entries()]
     .map(([id, s]) => [byId.get(id)!, s] as const)
-    .filter(([e]) => e && e.status !== "soon" && e.id !== "konsultan")
+    .filter(([e]) => e && e.status !== "soon" && e.id !== "reyhan")
     .sort((a, b) => b[1] - a[1])
     .slice(0, limit)
     .map(([e]) => e);

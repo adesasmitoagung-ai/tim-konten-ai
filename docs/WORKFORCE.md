@@ -20,14 +20,21 @@ yang ada, dan setiap karyawan punya file agent.
 
 | Tim | Karyawan |
 | --- | --- |
-| Pintu masuk (gratis) | Konsultan Rekrutmen AI |
+| Pintu masuk (gratis) | Reyhan (Konsultan Rekrutmen AI) |
 | Tim Closing | Nadia (Conversation Miner), Hazna (CS & WhatsApp Closer), Aiza (Follow-up & Reaktivasi) |
 | Tim Konten | Laras (Riset Topik), Bima (Viral Scout), Arif (Strategist), Sekar (Scriptwriter), Tari (QC), Dimas (Video AI Twin), Nathan (Publisher) |
-| Tim Growth | Citra (Media & Creator Outreach), Wulan (Community Host), Karyawan Landing Page, Bayu (Meta Ads), Galih (Google Ads), Brham (Ads & Insight Analyst), Karyawan Web & SEO |
+| Tim Growth | Citra (Media & Creator Outreach), Wulan (Community Host), Wildan (Landing Page), Bayu (Meta Ads), Galih (Google Ads), Brham (Ads & Insight Analyst), Niko (Web & SEO) |
 
 Rantai serah terima utama:
 `Laras + Bima + Nadia → Arif → Sekar → Tari → [approval manusia] → Dimas → Nathan → Brham`
-dan `Nadia → Hazna → Aiza`. Iklan: `Sekar/Dimas/Landing → Bayu/Galih → Hazna`, hasil ke Brham.
+dan `Nadia → Hazna → Aiza`. Iklan: `Sekar/Dimas/Wildan → Bayu/Galih → Hazna`, hasil ke Brham.
+
+Prinsip pembagian tim (dipakai untuk menempatkan karyawan baru):
+- **Tim Konten** memproduksi aset di kanal milik tenant (riset → naskah → video → jadwal tayang).
+- **Tim Growth** mendatangkan perhatian dan traffic baru dari luar kanal milik tenant: iklan berbayar
+  (Bayu, Galih), media & creator (Citra), komunitas (Wulan), halaman jualan (Wildan), SEO (Niko), dan
+  pengukuran hasilnya (Brham).
+- **Tim Closing** mengubah orang yang sudah menghubungi menjadi pembeli dan pembeli berulang.
 
 ## Aturan wajib untuk setiap agent karyawan
 

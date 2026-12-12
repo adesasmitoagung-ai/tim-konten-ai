@@ -20,7 +20,7 @@ Status: Live (sudah bekerja di production)
 ## Bukan wilayah Hazna
 - Pesan tindak lanjut setelah chat berhenti, minta ulasan → aiza
 - Merangkum pola pertanyaan dari banyak chat → nadia
-- Halaman jualan / link checkout → landing
+- Halaman jualan / link checkout → wildan
 
 ## Yang dimiliki di runtime
 - Agent LLM: `closer`, `lead_scorer`
