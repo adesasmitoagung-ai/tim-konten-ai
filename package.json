@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test:db": "bash supabase/tests/run.sh",
+    "check:workforce": "tsx scripts/check-workforce.ts",
     "worker:local": "tsx --conditions=react-server scripts/run-worker.ts"
   },
   "dependencies": {

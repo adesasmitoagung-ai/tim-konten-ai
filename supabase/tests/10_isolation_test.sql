@@ -241,3 +241,44 @@ end $$;
 commit;
 reset role;
 select 'LEADS TESTS PASSED' as result;
+
+-- Karyawan direkrut per tenant: hanya platform yang menulis, anggota & agent hanya membaca tenant sendiri
+reset role;
+insert into public.tenant_employees(tenant_id, employee_id) values (:'ta','hazna');
+insert into public.tenant_employees(tenant_id, employee_id, status) values (:'ta','aiza','paused');
+set role authenticated;
+select set_config('request.jwt.claim.sub','22222222-2222-2222-2222-222222222222', false);
+do $$ begin
+  if exists (select 1 from public.tenant_employees) then raise exception 'FAIL: B sees A hires'; end if;
+end $$;
+select set_config('request.jwt.claim.sub','11111111-1111-1111-1111-111111111111', false);
+do $$ begin
+  if (select count(*) from public.tenant_employees) <> 2 then raise exception 'FAIL: A cannot read own hires'; end if;
+  begin
+    insert into public.tenant_employees(tenant_id, employee_id) select tenant_id, 'bima' from public.tenant_employees limit 1;
+    raise exception 'FAIL: member hired an employee without paying';
+  exception when insufficient_privilege then null; end;
+  begin
+    update public.tenant_employees set status = 'active' where employee_id = 'aiza';
+    if (select status from public.tenant_employees where employee_id = 'aiza') = 'active' then raise exception 'FAIL: member re-activated a paused employee'; end if;
+  exception when insufficient_privilege then null; end;
+  raise notice 'PASS: hires readable by members, not writable';
+end $$;
+reset role;
+begin;
+set role agent_runtime;
+select set_config('app.tenant_id', :'ta', true);
+do $$ declare a uuid := app.current_tenant(); begin
+  if not app.employee_active(a, 'hazna') then raise exception 'FAIL: hired employee not active'; end if;
+  if app.employee_active(a, 'aiza') then raise exception 'FAIL: paused employee still active'; end if;
+  if app.employee_active(a, 'bima') then raise exception 'FAIL: unhired employee active'; end if;
+end $$;
+select set_config('app.tenant_id', :'tb', true);
+do $$ declare a uuid; begin
+  reset role; select id into a from public.tenants where slug='tenant-a'; set role agent_runtime;
+  if app.employee_active(a, 'hazna') then raise exception 'FAIL: agent of B sees A hires'; end if;
+  raise notice 'PASS: employee_active scoped per tenant';
+end $$;
+commit;
+reset role;
+select 'WORKFORCE TESTS PASSED' as result;
