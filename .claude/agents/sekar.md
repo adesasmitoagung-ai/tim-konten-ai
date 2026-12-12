@@ -20,7 +20,7 @@ Status: Live (sudah bekerja di production)
 ## Bukan wilayah Sekar
 - Cek kualitas & klaim → tari
 - Produksi video → dimas
-- Copy halaman jualan → landing
+- Copy halaman jualan → wildan
 
 ## Yang dimiliki di runtime
 - Agent LLM: `scriptwriter`

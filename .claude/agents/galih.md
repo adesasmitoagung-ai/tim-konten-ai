@@ -14,13 +14,13 @@ Menyusun, menjalankan, dan mengoptimasi iklan Google (Search, Performance Max, D
 Status: Belum dibangun (waitlist). Fitur pertama = membuat job pertama, lalu ubah status di katalog.
 
 ## Serah terima (strict handoff)
-- Menerima dari: Karyawan Landing Page (`landing`)
+- Menerima dari: Wildan (`wildan`)
 - Menyerahkan ke: Hazna (`hazna`), Brham (`brham`)
 
 ## Bukan wilayah Galih
 - Laporan lintas kanal → brham
 - Meta Ads → bayu
-- Halaman tujuan → landing
+- Halaman tujuan → wildan
 
 ## Yang dimiliki di runtime
 - Agent LLM: belum ada
