@@ -93,7 +93,7 @@ export function Calculator() {
             <label htmlFor="c-ai">Perkiraan biaya tim AI / bulan</label>
             <input id="c-ai" inputMode="numeric" value={aiCost} placeholder="Rp"
               onChange={(e) => setAiCost(fmtInput(e.target.value))} />
-            <p className="hint">Belum punya angka? Kosongkan dulu. Konsultan Rekrutmen AI kami menghitungnya dari tim yang cocok untuk Anda.</p>
+            <p className="hint">Belum punya angka? Kosongkan dulu. Reyhan, Konsultan Rekrutmen AI kami, menghitungnya dari tim yang cocok untuk Anda.</p>
           </div>
         </div>
       </div>

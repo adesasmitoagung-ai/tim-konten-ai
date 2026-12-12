@@ -54,7 +54,7 @@ export function Landing({ variant = "gabungan" }: { variant?: HeadlineVariant })
             </div>
             <div className="proof">
               <div><b>1 tim</b><span>gantikan tools AI yang terpisah-pisah</span></div>
-              <div><b>Gratis</b><span>Konsultan Rekrutmen AI</span></div>
+              <div><b>Gratis</b><span>Reyhan, Konsultan Rekrutmen AI</span></div>
               <div><b>24 jam</b><span>bekerja tanpa cuti</span></div>
               <div><b>100%</b><span>hasil lewat persetujuan Anda</span></div>
             </div>
@@ -71,7 +71,7 @@ export function Landing({ variant = "gabungan" }: { variant?: HeadlineVariant })
           <div>
             <span className="eyebrow-lp">Untuk yang bingung soal AI</span>
             <h2>Sudah dengar AI bisa bantu bisnis, tapi tidak tahu harus mulai dari mana?</h2>
-            <p className="lead">Anda tidak perlu paham prompt, tools, atau istilah teknis. Ceritakan bisnis Anda, dan Konsultan Rekrutmen AI kami menyusun tim karyawan AI yang pas, lengkap dengan urutan rekrutnya.</p>
+            <p className="lead">Anda tidak perlu paham prompt, tools, atau istilah teknis. Ceritakan bisnis Anda, dan Reyhan, Konsultan Rekrutmen AI kami, menyusun tim karyawan AI yang pas, lengkap dengan urutan rekrutnya.</p>
             <div className="cta"><a className="lpbtn pri" href="#kuis">{QUIZ_CTA}</a></div>
           </div>
           <div className="pains">
@@ -84,7 +84,7 @@ export function Landing({ variant = "gabungan" }: { variant?: HeadlineVariant })
         <section className="band" id="kuis" style={{ background: "var(--card)", borderBlock: "1px solid var(--line)" }}><div className="wrap">
           <span className="eyebrow-lp">Kuis 1 menit</span>
           <h2>Cek tim karyawan AI yang cocok untuk bisnis Anda</h2>
-          <p className="lead">Tiga jalur: produk fisik, produk digital, atau belum punya produk. Hasilnya rekomendasi tim dan urutan rekrut dari Konsultan Rekrutmen AI.</p>
+          <p className="lead">Tiga jalur: produk fisik, produk digital, atau belum punya produk. Hasilnya rekomendasi tim dan urutan rekrut dari Reyhan, Konsultan Rekrutmen AI.</p>
           <Quiz />
         </div></section>
 
@@ -113,7 +113,7 @@ export function Landing({ variant = "gabungan" }: { variant?: HeadlineVariant })
           <h2>Dari kuis sampai karyawan AI bekerja</h2>
           <p className="lead">Tidak perlu tim IT. Karyawan AI belajar dari materi bisnis Anda, lalu bekerja dengan aturan yang Anda tentukan.</p>
           <div className="steps">
-            <div className="step"><div className="n">1</div><h3>Konsultasi dan pilih tim</h3><p>Konsultan Rekrutmen AI memetakan kebutuhan Anda dan menyarankan karyawan yang direkrut lebih dulu.</p><ul><li>Mulai dari satu karyawan</li><li>Tambah kapan saja tanpa kontrak panjang</li></ul></div>
+            <div className="step"><div className="n">1</div><h3>Konsultasi dan pilih tim</h3><p>Reyhan, Konsultan Rekrutmen AI, memetakan kebutuhan Anda dan menyarankan karyawan yang direkrut lebih dulu.</p><ul><li>Mulai dari satu karyawan</li><li>Tambah kapan saja tanpa kontrak panjang</li></ul></div>
             <div className="step"><div className="n">2</div><h3>Ajari dengan 3 hal</h3><p>Semua karyawan AI menyesuaikan diri lewat tiga pengaturan yang sama.</p><ul><li>Pengetahuan: produk, harga, FAQ, SOP</li><li>Aturan &amp; gaya: nada bicara, kalimat terlarang</li><li>Integrasi: WhatsApp, media sosial, Sheets</li></ul></div>
             <div className="step"><div className="n">3</div><h3>Setujui dan pantau</h3><p>Lihat kantor tim AI Anda bekerja secara langsung. Hasil masuk ke kotak persetujuan.</p><ul><li>Satu klik setuju atau minta revisi</li><li>Laporan hasil mingguan</li></ul></div>
           </div>
@@ -130,7 +130,7 @@ export function Landing({ variant = "gabungan" }: { variant?: HeadlineVariant })
           <p className="lead">Setiap karyawan punya satu tugas yang jelas dan menyerahkan hasilnya ke rekan berikutnya, seperti tim sungguhan: dari konten, ke halaman jualan, ke WhatsApp, sampai follow-up.</p>
           <div className="free">
             <Avatar name={CONSULTANT.name} color={CONSULTANT.color} size={56} />
-            <div><span className="eyebrow-lp" style={{ marginBottom: 6 }}>Karyawan pertama, gratis</span><br /><b>{CONSULTANT.name}</b><p>{CONSULTANT.does}</p></div>
+            <div><span className="eyebrow-lp" style={{ marginBottom: 6 }}>Karyawan pertama, gratis</span><br /><b>{CONSULTANT.name}, {CONSULTANT.role.split(",")[0]}</b><p>{CONSULTANT.does}</p></div>
             <a className="lpbtn pri" href="#kuis">Mulai konsultasi</a>
           </div>
           <div className="grid">{CORE.map((m) => <EmployeeCard key={m.id} m={m} />)}</div>
@@ -163,7 +163,7 @@ export function Landing({ variant = "gabungan" }: { variant?: HeadlineVariant })
               <div className="from">mulai dari</div>
               <div className="amt">{PRICING.startFromPerMonth}<small>/karyawan/bln</small></div>
               <div className="who">Rekrut satu karyawan AI dulu</div>
-              <ul><li>Konsultan Rekrutmen AI gratis</li><li>Pilih 1 karyawan AI</li><li>Kantor tim AI &amp; kotak persetujuan</li><li>Tambah karyawan kapan saja</li></ul>
+              <ul><li>Reyhan, Konsultan Rekrutmen AI, gratis</li><li>Pilih 1 karyawan AI</li><li>Kantor tim AI &amp; kotak persetujuan</li><li>Tambah karyawan kapan saja</li></ul>
               <a className="lpbtn sec" href="#kuis">Cek kebutuhan tim saya</a>
             </div>
             <div className="plan hot">
