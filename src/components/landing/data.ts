@@ -16,8 +16,8 @@ export type Employee = {
 /** Free entry point: every new workspace gets this consultant first. */
 export const CONSULTANT: Employee = {
   id: "konsultan",
-  name: "Konsultan Rekrutmen AI",
-  role: "Gratis untuk setiap bisnis",
+  name: "Reyhan",
+  role: "Konsultan Rekrutmen AI, gratis",
   color: "#d99a00",
   does: "Menanyakan bisnis, tim, dan masalah terbesar Anda, lalu menyusun tim AI yang cocok, hitungan hemat biaya, dan urutan rekrut 90 hari.",
   inside: "Paket tim per industri, kalkulator hemat, roadmap 3 bulan",
@@ -52,7 +52,7 @@ export const CORE: Employee[] = [
     inside: "Produksi video berlabel AI, subtitle, jadwal tayang",
   },
   {
-    id: "landing", name: "Karyawan Landing Page", role: "Halaman jualan per produk", color: "#c2186f",
+    id: "landing", name: "Wildan", role: "Spesialis Landing Page", color: "#c2186f",
     does: "Membuat halaman jualan untuk tiap produk atau kampanye, menyambung dari konten dan iklan ke WhatsApp atau checkout.",
     inside: "Halaman konversi, tombol WhatsApp, Meta Pixel dan pelacakan per posting",
   },
@@ -75,7 +75,7 @@ export const WAITLIST: Employee[] = [
     inside: "Laporan iklan dan konten mingguan", status: "waitlist",
   },
   {
-    id: "web", name: "Karyawan Web & SEO", role: "Website & artikel", color: "#3a86c8",
+    id: "web", name: "Niko", role: "Spesialis Web & SEO", color: "#3a86c8",
     does: "Merapikan website jasa dan menerbitkan artikel SEO secara rutin untuk traffic organik jangka panjang.",
     inside: "Struktur website, artikel terjadwal", status: "waitlist",
   },

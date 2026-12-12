@@ -124,7 +124,7 @@ export function Quiz() {
       {step === 3 && path && (
         <div className="result">
           <div>
-            <span className="eyebrow-lp">Rekomendasi Konsultan Rekrutmen AI</span>
+            <span className="eyebrow-lp">Rekomendasi Reyhan, Konsultan Rekrutmen AI</span>
             <h3>Tim AI untuk {PATH_TEAMS[path].title.toLowerCase()}{path === "fisik" && category ? ` (${category.toLowerCase()})` : ""}</h3>
             <p className="mute">{PATH_TEAMS[path].note}</p>
             {path === "fisik" && (category === "Kesehatan" || category === "Kecantikan & skincare") && (
