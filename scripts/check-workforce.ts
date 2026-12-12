@@ -1,0 +1,71 @@
+/**
+ * Cek konsistensi tenaga kerja AI (jalan di CI): zero-overlap, serah terima valid,
+ * dan setiap karyawan punya definisi agent Claude Code di .claude/agents/<id>.md.
+ *   npm run check:workforce
+ */
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { EMPLOYEES, OFFERS, PLATFORM_JOBS } from "../src/lib/workforce/catalog";
+import { agents } from "../src/lib/agents/registry";
+
+const root = join(__dirname, "..");
+const errors: string[] = [];
+const fail = (m: string) => errors.push(m);
+
+// 1. id unik
+const ids = new Set<string>();
+for (const e of EMPLOYEES) {
+  if (ids.has(e.id)) fail(`id karyawan dobel: ${e.id}`);
+  ids.add(e.id);
+  if (e.legacyId && ids.has(e.legacyId)) fail(`legacyId ${e.legacyId} bentrok dengan id karyawan`);
+}
+
+// 2. setiap agent registry punya tepat satu pemilik
+const agentOwners = new Map<string, string[]>();
+for (const e of EMPLOYEES) for (const a of e.agents) agentOwners.set(a, [...(agentOwners.get(a) ?? []), e.id]);
+for (const a of Object.keys(agents)) {
+  const o = agentOwners.get(a) ?? [];
+  if (o.length !== 1) fail(`agent registry "${a}" harus punya tepat 1 pemilik, sekarang: [${o.join(", ")}]`);
+}
+for (const a of agentOwners.keys()) if (!(a in agents)) fail(`katalog menyebut agent "${a}" yang tidak ada di registry`);
+
+// 3. setiap job kind punya tepat satu pemilik (karyawan atau platform)
+const queue = readFileSync(join(root, "src/lib/jobs/queue.ts"), "utf8");
+const union = queue.match(/export type JobKind =([\s\S]*?);/)?.[1] ?? "";
+const kinds = [...union.matchAll(/"([a-z_]+)"/g)].map((m) => m[1]);
+if (!kinds.length) fail("tidak bisa membaca JobKind dari src/lib/jobs/queue.ts");
+const jobOwners = new Map<string, string[]>();
+for (const k of PLATFORM_JOBS) jobOwners.set(k, ["platform"]);
+for (const e of EMPLOYEES) for (const j of e.jobs) jobOwners.set(j, [...(jobOwners.get(j) ?? []), e.id]);
+for (const k of kinds) {
+  const o = jobOwners.get(k) ?? [];
+  if (o.length !== 1) fail(`job "${k}" harus punya tepat 1 pemilik, sekarang: [${o.join(", ")}]`);
+}
+for (const k of jobOwners.keys()) if (!kinds.includes(k)) fail(`katalog menyebut job "${k}" yang tidak ada di JobKind`);
+
+// 4. serah terima & penawaran menunjuk karyawan yang ada; karyawan live punya pekerjaan
+for (const e of EMPLOYEES) {
+  for (const n of [...e.handsTo, ...e.receivesFrom]) if (!ids.has(n)) fail(`${e.id}: serah terima ke karyawan tidak dikenal "${n}"`);
+  if (e.status !== "soon" && !e.jobs.length) fail(`${e.id}: status ${e.status} tapi tidak punya job`);
+  if (e.status === "soon" && e.jobs.length) fail(`${e.id}: sudah punya job, ubah status jadi live/beta`);
+}
+for (const o of OFFERS) for (const u of o.unlocks) if (!ids.has(u)) fail(`penawaran ${o.id} membuka karyawan tidak dikenal "${u}"`);
+for (const e of EMPLOYEES) if (!OFFERS.some((o) => o.unlocks.includes(e.id))) fail(`${e.id} tidak dijual di penawaran mana pun`);
+
+// 5. definisi agent Claude Code: satu file per karyawan, name = id
+const dir = join(root, ".claude/agents");
+for (const e of EMPLOYEES) {
+  const f = join(dir, `${e.id}.md`);
+  if (!existsSync(f)) { fail(`definisi agent hilang: .claude/agents/${e.id}.md`); continue; }
+  const name = readFileSync(f, "utf8").match(/^---\n[\s\S]*?^name:\s*(\S+)/m)?.[1];
+  if (name !== e.id) fail(`.claude/agents/${e.id}.md: name "${name}" harus "${e.id}"`);
+}
+if (existsSync(dir)) for (const f of readdirSync(dir)) {
+  if (f.endsWith(".md") && !ids.has(f.slice(0, -3))) fail(`.claude/agents/${f} tidak punya karyawan di katalog`);
+}
+
+if (errors.length) {
+  console.error(`Katalog karyawan AI tidak konsisten (${errors.length}):\n- ${errors.join("\n- ")}`);
+  process.exit(1);
+}
+console.log(`OK: ${EMPLOYEES.length} karyawan, ${Object.keys(agents).length} agent, ${kinds.length} job, ${OFFERS.length} penawaran, zero-overlap terjaga.`);

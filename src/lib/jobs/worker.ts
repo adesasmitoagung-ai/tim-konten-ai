@@ -1,6 +1,7 @@
 import "server-only";
 import { agentSql, withTenant } from "@/lib/db/agent";
 import { handlers } from "./handlers";
+import { assertJobAllowed, NotHiredError } from "@/lib/workforce/hires";
 
 type Claimed = { id: string; tenant_id: string; kind: string; payload: Record<string, unknown>; attempts: number };
 
@@ -19,6 +20,7 @@ export async function runWorker(limit = 4, maxMs = 50_000) {
       try {
         if (!handler) throw new Error(`unknown job kind ${job.kind}`);
         const result = await withTenant(job.tenant_id, async (tx) => {
+          await assertJobAllowed(tx, job.kind);
           const r = await handler(tx, job);
           await tx`update public.jobs set status='done', result=${tx.json((r ?? {}) as never)}, last_error=null where id=${job.id}`;
           return r;
@@ -27,9 +29,11 @@ export async function runWorker(limit = 4, maxMs = 50_000) {
         results.push({ id: job.id, kind: job.kind, ok: true });
       } catch (e) {
         const msg = (e as Error).message.slice(0, 1000);
+        // Not hired is a business state, not a glitch: fail now instead of retrying.
+        const final = e instanceof NotHiredError;
         await withTenant(job.tenant_id, (tx) => tx`
           update public.jobs set
-            status = case when attempts >= max_attempts then 'failed' else 'queued' end,
+            status = case when ${final} or attempts >= max_attempts then 'failed' else 'queued' end,
             run_after = now() + make_interval(secs => 60 * attempts * attempts),
             last_error = ${msg}
           where id = ${job.id}`);

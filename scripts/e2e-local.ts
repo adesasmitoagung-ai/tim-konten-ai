@@ -24,6 +24,9 @@ async function main() {
     ${admin.json({ provider: "heygen", avatar_id: "av_1", voice_id: "vo_1" })},
     ${admin.json({ buy_url: "https://toko.example/fight-for-it", wa_number: "0812345678" })},
     ${admin.json({ tone: "hangat", pillars: ["Story", "Author", "Community"], forbidden: ["dijamin sukses"], language: "id" })})`;
+  // Rekrut karyawan live (Citra sengaja tidak, untuk menguji penjaga rekrutmen di worker).
+  await admin`insert into public.tenant_employees (tenant_id, employee_id)
+    select ${t.id}, unnest(${["nadia", "hazna", "aiza", "laras", "bima", "arif", "sekar", "tari", "dimas", "nathan", "wulan"]}::text[])`;
   const book = Array.from({ length: 12 }, (_, i) => `Bab ${i + 1} Bertahan\n\nSetiap orang punya alasan untuk terus berjuang walau jatuh berkali-kali. Paragraf ${i} menceritakan perjalanan penulis keluar dari zona nyaman.`).join("\n\n");
   const [doc] = await admin`insert into public.kb_documents (tenant_id, title, content_text) values (${t.id}, 'naskah.txt', ${book}) returning id`;
   await admin`insert into public.jobs (tenant_id, kind, payload) values
@@ -61,6 +64,11 @@ async function main() {
   console.table(pubs);
   const runs = await admin`select agent, count(*)::int n, sum(cost_idr)::int idr from public.agent_runs group by 1`;
   console.table(runs);
+  await admin`insert into public.jobs (tenant_id, kind, payload) values (${t.id}, 'outreach_kit', ${admin.json({})})`;
+  await drain("outreach_kit without Citra hired");
+  const [gate] = await admin`select status, attempts, last_error from public.jobs where kind = 'outreach_kit'`;
+  if (gate.status !== "failed" || gate.attempts !== 1 || !String(gate.last_error).includes("belum direkrut")) throw new Error(`hire gate not enforced: ${JSON.stringify(gate)}`);
+  console.log("PASS: job of an unhired employee fails once, no retry:", gate.last_error);
   const failed = await admin`select kind, last_error from public.jobs where status <> 'done'`;
   console.log("not done jobs", failed);
   await admin.end();
